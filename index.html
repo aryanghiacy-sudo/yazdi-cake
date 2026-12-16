@@ -194,65 +194,180 @@
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-/* ---- page: Yazdi cake (recipe-persian, guava hero) ---- */
+/* ---- page: yazdi-cake ---- */
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html,body{margin:0;background:var(--ground)}
 body{overflow-x:clip}
 [hidden]{display:none!important}
 .bk-hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + var(--space-7));padding-left:max(var(--space-5),env(safe-area-inset-left,0px));padding-right:max(var(--space-5),env(safe-area-inset-right,0px))}
-.controls{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
-.sched{margin-top:var(--space-5)}
-.sched .bk-timeline__seg{font-size:12px}
-.sched p{margin:8px 0 0;font-size:13px;color:var(--ink-muted)}
-.bk-ing{margin-bottom:var(--space-3)}
-.bk-ing td .vol{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-5);align-items:end}
+.pans{display:flex;gap:var(--space-3);align-items:flex-end}
+.pan{background:none;border:0;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:6px;font:700 15px var(--font-sans);color:var(--hero-ink);border-radius:var(--radius-md)}
+.pan:focus-visible{outline:3px solid var(--hero-ink);outline-offset:2px}
+.pan svg{display:block;overflow:visible}
+.pan .rim{fill:none;stroke:var(--hero-ink);stroke-width:2.5}
+.pan .cake{fill:var(--on-sea);opacity:0;transition:opacity .2s}
+.pan[aria-pressed=true] .cake{opacity:1}
+.pan span{padding:2px 10px;border-radius:var(--radius-pill)}
+.pan[aria-pressed=true] span{background:var(--hero-ink);color:var(--hero-bg)}
+.prep{list-style:none;margin:0;padding:0}
+.prep label{display:flex;gap:var(--space-3);align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.prep input{width:22px;height:22px;accent-color:var(--leaf);margin:1px 0 0;flex:none}
+.prep input:checked+span{color:var(--ink-muted);text-decoration:line-through}
+.ref{margin-top:var(--space-3);display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-3);align-items:center;background:var(--surface-sunk);border-radius:var(--radius-md);padding:8px}
+.ref img{width:96px;height:120px;object-fit:cover;border-radius:var(--radius-sm);cursor:zoom-in;display:block}
+.ref b{display:block}
+.ref span{font-size:13px;color:var(--ink-muted)}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.looks figure{margin:0}
+.looks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-md);cursor:zoom-in;display:block}
+.looks figcaption{font-size:13px;margin-top:6px;color:var(--ink-muted)}
+.looks figcaption b{color:var(--ink)}
 .stack{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
-.bk-step__body ul{margin:6px 0 0;padding-left:1.1em}
+.bk-ing{margin-bottom:var(--space-5)}
 #pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;max-width:calc(100vw - 32px)}
 #pill.ring{animation:ring .5s ease-in-out infinite alternate}
 @keyframes ring{to{background:var(--guava);color:var(--on-guava)}}
 @media(prefers-reduced-motion:reduce){#pill.ring{animation:none;background:var(--guava);color:var(--on-guava)}}
+#zoom{position:fixed;inset:0;background:rgba(26,16,20,.9);display:grid;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
+#zoom img{max-height:86vh;max-width:100%;border-radius:var(--radius-md)}
+#zoom p{color:#fff7f2;text-align:center;margin:10px 0 0}
 main{padding-bottom:120px}
+@media(max-width:640px){.top{grid-template-columns:1fr}.pans{justify-content:space-between}.ref{grid-column:1/-1}}
+.controls{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+.sched{margin-top:var(--space-5)}
+.sched .bk-timeline__seg{font-size:12px}
+.sched p{margin:8px 0 0;font-size:13px;color:var(--ink-muted)}
+.bk-ing td .vol{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
+.bk-step__body ul{margin:6px 0 0;padding-left:1.1em}
+.bk-ing+.bk-ing{margin-top:calc(-1*var(--space-4))}
 @media(max-width:640px){.sched .bk-timeline{flex-wrap:wrap}.sched .bk-timeline__seg{flex-basis:22%}}
 </style>
 </head>
 <body class="bk">
 <header class="bk-hero bk-hero--persian">
   <div class="bk-hero__inner">
-    <p class="bk-hero__eyebrow">Persian sweets · cupcakes · Arian's recipe</p>
-    <div class="bk-hero__titles"><h1 class="bk-hero__title">Yazdi cake</h1><p class="bk-hero__fa">کیک یزدی</p></div>
-    <p class="bk-hero__lede">Cardamom, rosewater and honey cupcakes made with strained yogurt, finished with pistachio.</p>
-    <div class="bk-facts"><div class="bk-fact"><b>400°F</b><span>205°C</span></div><div class="bk-fact"><b>13–15 min</b><span>bake</span></div><div class="bk-fact"><b>13–14</b><span>cupcakes per batch</span></div></div>
+    <div class="top">
+      <div>
+        <p class="bk-hero__eyebrow">Persian sweets · cupcakes · Arian's recipe</p>
+        <div class="bk-hero__titles" style="justify-content:flex-start"><h1 class="bk-hero__title">Yazdi cake</h1><p class="bk-hero__fa">کیک یزدی</p></div>
+        <p class="bk-hero__lede">Pick how many batches. Mix each batch on its own, never as one double batch.</p>
+      </div>
+      <div class="pans" id="pans" role="group" aria-label="Number of batches"></div>
+    </div>
+    <div class="bk-facts" id="facts"></div>
   </div>
 </header>
+
 <main>
   <div class="bk-wrap bk-cols">
     <section class="bk-side">
       <h2 class="bk-h2">Ingredients</h2>
-      <table class="bk-ing"><thead><tr><th>Ingredient</th><th>1 batch</th></tr></thead><tbody>
-        <tr><td>Strained yogurt<small>Thick, like labneh</small></td><td><span class="bk-tag bk-tag--warn">amount needed</span></td></tr>
-        <tr><td>Honey</td><td><span class="bk-tag bk-tag--warn">amount needed</span></td></tr>
-        <tr><td>Cardamom<small>Ground</small></td><td><span class="bk-tag bk-tag--warn">amount needed</span></td></tr>
-        <tr><td>Rosewater</td><td><span class="bk-tag bk-tag--warn">amount needed</span></td></tr>
-        <tr><td>Pistachios<small>Chopped, for the top</small></td><td><span class="bk-tag bk-tag--warn">amount needed</span></td></tr>
-      </tbody></table>
-      <div class="bk-callout bk-callout--note"><b>Not finished yet</b><p>The rest of the ingredients, every amount and the method still need to come from Arian's recipe. Nothing here is guessed.</p></div>
+      <table class="bk-ing"><thead id="inghead"></thead><tbody id="ing"></tbody></table>
+      <h2 class="bk-h2">Prep first</h2>
+      <ul class="prep" id="prep"></ul>
     </section>
     <section>
       <h2 class="bk-h2">Method</h2>
-      <ol class="bk-steps">
-        <li class="bk-step bk-step--key"><span class="bk-step__num">!</span><div class="bk-step__body"><h3 class="bk-h3">Bake</h3><p>Bake at <b>400°F (205°C)</b> until risen and golden.</p><div class="bk-tags"><span class="bk-tag bk-tag--time">400°F</span><span class="bk-tag bk-tag--time">13–15 min</span></div><div style="margin-top:12px"><button class="bk-btn" data-sec="780" data-l="Bake: check at 13 min">Start 13:00</button></div></div></li>
-      </ol>
+      <ol class="bk-steps" id="steps"></ol>
       <div class="stack">
-        <div class="bk-callout bk-callout--fix"><b>One batch at a time</b><p>Doubling in a single batch didn't work. For more cupcakes, mix two separate batches.</p></div>
+        <div class="bk-callout bk-callout--tip"><b>Done when</b><p>The tops have burst open along the plus cut and turned golden, and a toothpick comes out clean.</p></div>
       </div>
+      <div class="stack">
+        <div class="bk-callout"><b>Golden rules</b>
+          <p><b>Room-temp yogurt and eggs.</b> Take them out while the oven heats.</p>
+          <p><b>Work fast</b> once the baking soda meets the yogurt, or the cakes won't rise much.</p>
+          <p><b>Low speed after the eggs.</b> 30 seconds each addition, only to mix.</p>
+          <p><b>Watch from 13 minutes.</b> Some ovens need 15. Don't let them burn.</p>
+        </div>
+        <div class="bk-callout bk-callout--fix"><b>One batch at a time</b><p>Doubling in a single bowl didn't work. The baking soda starts working as soon as it hits the yogurt, so a big batch loses its rise while it waits. For more cupcakes, mix a fresh batch once the first is out of the oven.</p></div>
+      </div>
+      <p style="margin-top:var(--space-5)"><button class="bk-btn bk-btn--ghost" id="reset">Clear all ticks</button></p>
     </section>
   </div>
 </main>
+
 <div id="pill" class="bk-timer" hidden><div><div class="bk-timer__t" id="pt">13:00</div><div class="bk-timer__l" id="pl"></div></div><button class="bk-btn" id="pstop">Stop</button></div>
+
 <script>
 {
+// Arian's Yazdi cake (Dec 2026): one batch = 13–14 cupcakes, 2 trays.
+const frac=x=>{const w=Math.floor(x),r=Math.round((x-w)*4)/4,f={0.25:'¼',0.5:'½',0.75:'¾'}[r]||'';return (w?w+(f?' ':''):'')+f||'0'};
+let store={};try{store=JSON.parse(localStorage.getItem('yazdi')||'{}')}catch(e){}
+store.n=store.n||1;store.steps=store.steps||{};store.prep=store.prep||{};
+const save=()=>{try{localStorage.setItem('yazdi',JSON.stringify(store))}catch(e){}};
+
+// batch picker, drawn like the sponge cake's pan picker: one cupcake per batch
+const cup=(x)=>`<path class="cake" d="M${x-9} 30 a9 8 0 0 1 18 0 Z"/><path class="rim" d="M${x-9} 30 a9 8 0 0 1 18 0"/><path class="rim" d="M${x-10} 30 h20 l-3 16 h-14 Z"/>`;
+const pansEl=document.getElementById('pans');
+pansEl.innerHTML=[1,2,3].map(n=>{const w=n*24+10,xs=[...Array(n)].map((_,i)=>17+i*24);return `<button class="pan" data-n="${n}" aria-pressed="false" aria-label="${n} batch${n>1?'es':''}"><svg width="${w}" height="52" aria-hidden="true">${xs.map(cup).join('')}</svg><span>${n} batch${n>1?'es':''}</span></button>`}).join('');
+pansEl.onclick=ev=>{const x=ev.target.closest('.pan');if(x){store.n=+x.dataset.n;save();render()}};
+
+// [name, note, per batch, unit, late?]
+const ING=[
+ ['Strained yogurt','Very thick. Room temperature.',125,' g'],
+ ['Baking soda','Stirred into the yogurt right before it goes in.',0.5,' tsp'],
+ ['Eggs','Large, room temperature',3,' large'],
+ ['Sugar','',140,' g'],
+ ['Honey','Goes in after the 2-minute beat.',1,' tbsp',1],
+ ['Rosewater','Goes in after the 2-minute beat.',20,' g',1],
+ ['All-purpose flour','Mixed with the baking powder and cardamom',185,' g'],
+ ['Baking powder','',1.5,' tsp'],
+ ['Cardamom','Freshly ground',1,' heaping tsp'],
+ ['Vegetable oil','Any liquid oil. Goes in last, slowly.',140,' g',1],
+ ['Pistachios, chopped','Folded into the batter',1,' handful'],
+ ['Pistachio or sesame','For the tops','a pinch','/ cupcake']
+];
+const val=(v,u,n)=>typeof v==='string'?`${v} ${u}`:(u.includes('tsp')||u.includes('tbsp')?frac(v*n):String(v*n))+(u===' handful'&&v*n>1?' handfuls':u);
+
+const STEPS=[
+ {h:'Beat eggs and sugar, 2 minutes',p:()=>`Put the <b>3 eggs</b> and <b>140 g</b> sugar in the mixer bowl and beat until thick and pale, falling off the whisk like a ribbon.`,tags:[['High speed','warn'],['Exactly 2:00','solid']],timer:[120,'Eggs and sugar: high speed'],key:1},
+ {h:'Honey and rosewater',p:()=>`Add <b>1 tbsp</b> honey and <b>20 g</b> rosewater and beat 20 seconds more. Then stop the mixer.`,tags:[['20 seconds','time']],timer:[20,'Honey and rosewater']},
+ {h:'Baking soda into the yogurt',p:()=>`Stir <b>½ tsp</b> baking soda into the <b>125 g</b> yogurt. It will look curdled. That's right.`,tags:[['From here, work fast','warn']],key:1},
+ {h:'Half the yogurt, half the flour',p:()=>`Add half the yogurt and half the flour mix to the bowl. Mix on low just to combine.`,tags:['Speed 2–3 (low)','30 seconds'],timer:[30,'First half: low speed']},
+ {h:'The other halves',p:()=>`Add the rest of the yogurt and the rest of the flour mix. Mix the same way.`,tags:['Speed 2–3 (low)','30 seconds'],timer:[30,'Second half: low speed']},
+ {h:'Oil, slowly',p:()=>`Pour <b>140 g</b> oil slowly down the side of the bowl while it mixes. Stop once it's mostly mixed in. A little oil left around the edge is fine.`,tags:[['Pour down the side','plain'],'About 30 seconds'],timer:[30,'Oil: slow pour']},
+ {h:'Finish by hand',p:()=>`Take the bowl off the mixer. Add a <b>handful of chopped pistachios</b> and give it a few turns with the spatula.`,tags:[['A few turns only','plain']]},
+ {h:'Fill the liners ¾ full',p:()=>`Use an ice cream scoop to fill each liner <b>¾ full</b>. Don't fill a regular scoop to the top. You should get <b>13–14</b> cupcakes across 2 trays.`},
+ {h:'Cut a plus sign',p:()=>`Dip a knife in oil and quickly cut a <b>+</b> into the top of each cupcake so it bursts open as it bakes.`,tags:[['Dip the knife in oil','plain']],key:1},
+ {h:'Top them',p:()=>`Sprinkle chopped pistachio or sesame on each one.`},
+ {h:'Bake',p:n=>`Bake at <b>400°F (200°C)</b> for <b>13 min</b>. Some ovens need 15, so watch them from 13 so they don't burn.${n>1?' <b>More batches:</b> start the next batch from step 1 only once this one is out of the oven.':''}`,tags:['400°F','13–15 min'],timer:[780,'Bake: check at 13 min'],key:1},
+ {h:'Cool on a rack',p:()=>`Move the cupcakes out of the trays and onto a wire rack right away, so they don't sweat.`,tags:[['Straight onto the rack','rest']]}
+];
+const tag=t=>{const [txt,kind]=Array.isArray(t)?t:[t,'time'];return `<span class="bk-tag ${kind==='plain'?'':'bk-tag--'+kind}">${txt}</span>`};
+
+function render(){
+  const n=store.n;
+  pansEl.querySelectorAll('.pan').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===n));
+  document.getElementById('facts').innerHTML=`<div class="bk-fact"><b>${n===1?'13–14':`${13*n}–${14*n}`}</b><span>cupcakes${n>1?`, ${n} batches`:''}</span></div><div class="bk-fact"><b>400°F</b><span>200°C, fully preheated</span></div><div class="bk-fact"><b>13–15 min</b><span>bake time, watch from 13</span></div><div class="bk-fact"><b>${2*n} trays</b><span>2 per batch</span></div>`;
+  document.getElementById('inghead').innerHTML=`<tr><th>Ingredient</th><th>1 batch</th>${n>1?`<th>${n} batches</th>`:''}</tr>`;
+  document.getElementById('ing').innerHTML=ING.map(([nm,no,v,u,late])=>`<tr class="${late?'is-late':''}"><td>${nm}${no?`<small>${no}</small>`:''}</td><td>${val(v,u,1)}</td>${n>1?`<td>${val(v,u,n)}</td>`:''}</tr>`).join('');
+  const prep=[
+    'Preheat to <b>400°F (200°C)</b>. Let it heat fully.',
+    `Set out <b>${125*n} g</b> strained yogurt and <b>${3*n} large eggs</b> to reach room temperature.`,
+    `Put <b>14 liners</b> in <b>2 trays</b>${n>1?` for the first batch, and have ${14*(n-1)} more ready`:''}.`,
+    `Mix <b>185 g</b> flour, <b>1½ tsp</b> baking powder and <b>1 heaping tsp</b> fresh cardamom. Set aside.${n>1?' Weigh one bowl per batch.':''}`,
+    'Weigh <b>140 g</b> sugar for the mixer bowl.',
+    'Measure <b>1 tbsp</b> honey and <b>20 g</b> rosewater into a small cup.',
+    'Weigh <b>140 g</b> oil into a cup with a spout. Have <b>½ tsp</b> baking soda ready.',
+    'Chop the pistachios: a handful for the batter, more (or sesame) for the tops.',
+    'Set out an ice cream scoop, a spatula, a knife with a little oil, and a wire rack.'
+  ];
+  document.getElementById('prep').innerHTML=prep.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${store.prep[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+  document.getElementById('steps').innerHTML=STEPS.map((st,i)=>`<li class="bk-step ${st.key?'bk-step--key':''} ${store.steps[i]?'is-done':''}" data-i="${i}">
+      <button class="bk-step__num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button>
+      <div class="bk-step__body"><h3 class="bk-h3">${st.h}</h3><p>${st.p(n)}</p>${st.tags?`<div class="bk-tags">${st.tags.map(tag).join('')}</div>`:''}
+      ${st.timer?`<div style="margin-top:12px"><button class="bk-btn" data-sec="${st.timer[0]}" data-l="${st.timer[1]}">Start ${fmt(st.timer[0])}</button></div>`:''}</div>
+    </li>`).join('');
+}
+document.getElementById('prep').onchange=e=>{store.prep[e.target.dataset.i]=e.target.checked;save()};
+document.getElementById('steps').onclick=e=>{
+  const nb=e.target.closest('.bk-step__num');
+  if(nb){const i=nb.dataset.i;store.steps[i]=!store.steps[i];save();nb.closest('.bk-step').classList.toggle('is-done',store.steps[i]);return}
+  const t=e.target.closest('.bk-btn[data-sec]');if(t)startTimer(+t.dataset.sec,t.dataset.l);
+};
+document.getElementById('reset').onclick=()=>{store.prep={};store.steps={};save();render()};
 let tEnd=0,tInt=null,actx=null;
 const pill=document.getElementById('pill'),pt=document.getElementById('pt'),pl=document.getElementById('pl');
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -261,7 +376,7 @@ const TK='bk-timer-'+location.pathname+document.title;
 function runTimer(label){
   clearInterval(tInt);pl.textContent=label;pill.hidden=false;pill.classList.remove('ring');
   const tick=()=>{const left=Math.max(0,Math.round((tEnd-Date.now())/1000));pt.textContent=fmt(left);
-    if(left<=0){clearInterval(tInt);try{localStorage.removeItem(TK)}catch(e){};pt.textContent='Done';pill.classList.add('ring');let n=0;const bb=setInterval(()=>{beep();if(++n>5)clearInterval(bb)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
+    if(left<=0){clearInterval(tInt);try{localStorage.removeItem(TK)}catch(e){};pt.textContent='Done';pill.classList.add('ring');let n=0;const b=setInterval(()=>{beep();if(++n>5)clearInterval(b)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
   tick();tInt=setInterval(tick,250);
 }
 function startTimer(sec,label){
@@ -269,10 +384,11 @@ function startTimer(sec,label){
   tEnd=Date.now()+sec*1000;try{localStorage.setItem(TK,JSON.stringify({end:tEnd,label}))}catch(e){}
   runTimer(label);
 }
-document.body.addEventListener('click',e=>{const t=e.target.closest('.bk-btn[data-sec]');if(t)startTimer(+t.dataset.sec,t.dataset.l)});
 document.getElementById('pstop').onclick=()=>{clearInterval(tInt);pill.hidden=true;pill.classList.remove('ring');try{localStorage.removeItem(TK)}catch(e){}};
 // resume a timer that was running when the app was closed
 try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t&&t.end>Date.now()-60000){tEnd=t.end;runTimer(t.label)}}catch(e){}
+
+render();
 }
 </script>
 <script>
